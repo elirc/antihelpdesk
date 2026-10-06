@@ -1,5 +1,5 @@
 # Practice without the answer table
 
-Predict OWNER, ADMIN, AGENT and REQUESTER results for ticket:delete, user:manage, comment:create and ticket:read:own. Do not infer missing entries from a role's name. Write the table before running additional assertions.
+Predict OWNER, ADMIN, AGENT and REQUESTER results for ticket:delete, user:manage, comment:create and ticket:read:own. Do not infer missing entries from a role's name. Write the table before running additional assertions. **Check**: copy `tests/permissions-errors.test.mjs` to a scratch file, add one `assert.equal(m.hasPermission(role, permission), yourPrediction)` per cell of your table, and run it with the same `--experimental-vm-modules` flag — sixteen green assertions or a specific wrong guess to chase. At least one cell surprises almost everyone (does ADMIN hold `comment:create`? Read the array, not the role name).
 
 Next compare an unknown role with an unknown permission supplied to OWNER. Explain which branch determines each result. Finally sketch a ticket query for a requester that uses the authenticated user id to restrict rows. Identify what must happen before that query and what a cross-user regression fixture should contain. Keep the query sketch separate from this helper lab: it is a proposed integration exercise, not code already verified by the five executed cases.

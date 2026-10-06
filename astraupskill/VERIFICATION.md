@@ -6,4 +6,4 @@ Only Prisma enum values are adapted. The permission lookup itself executes from 
 
 ## Astra execution evidence
 
-The captured focused production-source suite executed 5 tests: all passed, zero failed and zero skipped. Read the [captured output](evidence/crud-b08-astra-runtime.log) and [exact command and limits](evidence/results.json). Earlier check records remain preserved in the workspace.
+The captured focused production-source suite executed 5 tests: all passed, zero failed and zero skipped. The [exact command and limits](evidence/results.json) are preserved; the TAP log itself was not committed, so reproduce it directly — `node --experimental-vm-modules --test tests/permissions-errors.test.mjs` from the repo root prints `# pass 5`.
